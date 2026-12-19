@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Paws | Pet Care</title>
+  <!-- Google Fonts: Nunito & Poppins for a cute, friendly look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">🐾 Sweet Paws</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#tips">Vet Tips</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openBookingModal()">Book Visit</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">✨ Gentle Care With Love</span>
+        <h1>Everything Your Cute Pet Needs in One Place</h1>
+        <p>We offer vet checkups, cozy grooming sessions, and tailored nutrition to keep your furry best friend happy and healthy.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="openBookingModal()">Book an Appointment</button>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="pet-emoji">🐶🐱</div>
+        <h3>1,500+ Happy Pets</h3>
+        <p>Friendly vets and groomers ready to pamper your pet every day of the week.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <p>Choose the right care for your little buddy</p>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="medical">Medical</button>
+        <button class="filter-btn" data-filter="grooming">Grooming</button>
+        <button class="filter-btn" data-filter="boarding">Boarding</button>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" data-category="medical">
+          <div class="icon">🩺</div>
+          <h3>Wellness Checkups</h3>
+          <p>Thorough health exams, routine monitoring, and preventive care tailored to your pet.</p>
+        </div>
+
+        <div class="service-card" data-category="grooming">
+          <div class="icon">🛁</div>
+          <h3>Spa Bath &amp; Trim</h3>
+          <p>Gentle tear-free shampoos, blow-dry fluff, nail trimming, and ear cleaning.</p>
+        </div>
+
+        <div class="service-card" data-category="boarding">
+          <div class="icon">🏡</div>
+          <h3>Cozy Boarding</h3>
+          <p>Climate-controlled, comfy suites with playtime and daily photo updates while you travel.</p>
+        </div>
+
+        <div class="service-card" data-category="medical">
+          <div class="icon">💉</div>
+          <h3>Vaccines &amp; Protection</h3>
+          <p>Up-to-date immunization schedules and parasite prevention for kittens and puppies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Care Packages</h2>
+        <p>Simple bundles designed for comfort and value</p>
+      </div>
+
+      <div class="packages-grid">
+        <div class="package-card">
+          <h3>Starter</h3>
+          <div class="price">$35</div>
+          <ul>
+            <li>General vet checkup</li>
+            <li>Nail trim &amp; ear care</li>
+            <li>Quick nutrition chat</li>
+          </ul>
+          <button class="btn btn-outline full-width" onclick="openBookingModal('Starter Package')">Choose Starter</button>
+        </div>
+
+        <div class="package-card featured">
+          <span class="popular-tag">Most Loved</span>
+          <h3>Bestie Bundle</h3>
+          <div class="price">$65</div>
+          <ul>
+            <li>Full wellness exam + follow-up</li>
+            <li>Full spa bath &amp; coat trim</li>
+            <li>Parasite check &amp; prevention</li>
+            <li>Digital health summary</li>
+          </ul>
+          <button class="btn btn-primary full-width" onclick="openBookingModal('Bestie Bundle')">Choose Bestie</button>
+        </div>
+
+        <div class="package-card">
+          <h3>Staycation (Daily)</h3>
+          <div class="price">$45</div>
+          <ul>
+            <li>Cozy climate-controlled suite</li>
+            <li>Custom meal schedule</li>
+            <li>Daily photos &amp; cuddles</li>
+          </ul>
+          <button class="btn btn-outline full-width" onclick="openBookingModal('Staycation Daily')">Choose Staycation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vet Tips Section -->
+  <section id="tips" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Vet Tips</h2>
+        <p>Tap any card to read the full guide</p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card" onclick="openTipModal('Healthy Cat Nutrition', 'Serve balanced, protein-rich meals and avoid toxic foods like chocolate, onions, garlic, and grapes. Always keep fresh, running water available to support kidney health.')">
+          <h3>🍲 Healthy Cat Nutrition</h3>
+          <p>Safe foods, snacks to skip, and hydration habits...</p>
+          <span class="read-more">Read more →</span>
+        </div>
+
+        <div class="tip-card" onclick="openTipModal('Puppy & Kitten Vaccines', 'Core vaccines usually start around 6–8 weeks of age, followed by boosters. Staying on schedule protects your pet from preventable viruses early on.')">
+          <h3>📅 Puppy &amp; Kitten Vaccines</h3>
+          <p>When to start shots and how boosters work...</p>
+          <span class="read-more">Read more →</span>
+        </div>
+
+        <div class="tip-card" onclick="openTipModal('Summer Coat Care', 'Daily brushing removes tangles and improves airflow. Avoid shaving double-coated pets down to the skin—their fur actually insulates them from heat and sunburn.')">
+          <h3>☀️ Summer Coat Care</h3>
+          <p>Easy ways to keep fluffy coats cool and tangle-free...</p>
+          <span class="read-more">Read more →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>🐾 Sweet Paws</h3>
+        <p>Caring for your best friend with warmth and expertise.</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>📞 (555) 234-5678</p>
+        <p>📧 hello@sweetpawscare.com</p>
+        <p>📍 128 Blossom Ave, Suite 4</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sweet Paws Pet Care. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeBookingModal()">&times;</span>
+      <h2>Book a Visit</h2>
+      <form id="bookingForm">
+        <label for="ownerName">Your Name</label>
+        <input type="text" id="ownerName" required placeholder="Enter your name" />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required placeholder="(555) 000-0000" />
+
+        <label for="petType">Pet Type</label>
+        <select id="petType" required>
+          <option value="Cat">Cat</option>
+          <option value="Dog">Dog</option>
+          <option value="Bird">Bird</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="selectedService">Service or Package</label>
+        <input type="text" id="selectedService" value="Wellness Checkups" />
+
+        <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+      </form>
+      <div id="bookingSuccess" class="success-message hidden">
+        Booking received! We will text or call you shortly to confirm.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tip Modal -->
+  <div id="tipModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeTipModal()">&times;</span>
+      <h2 id="tipTitle"></h2>
+      <p id="tipBody" class="tip-body-text"></p>
+      <button class="btn btn-primary" onclick="closeTipModal()">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+ 
+    
